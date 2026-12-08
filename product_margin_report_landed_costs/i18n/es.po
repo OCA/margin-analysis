@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2025-08-05 15:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -19,7 +20,8 @@ msgstr ""
 #: model:ir.model.fields,help:product_margin_report_landed_costs.field_product_product__purchase_avg_price
 msgid ""
 "(Total cost (Purchase) + Accumulated landed costs) / # Invoiced in Purchase"
-msgstr "(Coste total (Compra) + Gastos de envio acumulados) / # Facturado en compra"
+msgstr ""
+"(Coste total (Compra) + Gastos de envio acumulados) / # Facturado en compra"
 
 #. module: product_margin_report_landed_costs
 #: model:ir.model.fields,field_description:product_margin_report_landed_costs.field_product_product__accumulated_landed_costs
@@ -47,7 +49,8 @@ msgid ""
 "Summation of all landed costs associated with the product in the filtered "
 "period."
 msgstr ""
-"Sumatoria de los costos de destino asociados al producto en el período filtrado."
+"Sumatoria de los costos de destino asociados al producto en el período "
+"filtrado."
 
 #. module: product_margin_report_landed_costs
 #: model:ir.model.fields,field_description:product_margin_report_landed_costs.field_product_product__total_margin
@@ -57,4 +60,5 @@ msgstr "Margen total"
 #. module: product_margin_report_landed_costs
 #: model:ir.model.fields,help:product_margin_report_landed_costs.field_product_product__total_margin
 msgid "Turnover - (# Invoiced in Sale * Avg. Unit Price (Purchases))"
-msgstr "Volumen de negocio - (# Facturado en venta * Precio unitario medio (Compras)"
+msgstr ""
+"Volumen de negocio - (# Facturado en venta * Precio unitario medio (Compras)"
