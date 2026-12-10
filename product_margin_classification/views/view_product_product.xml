@@ -91,40 +91,6 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
         </field>
     </record>
 
-     <record id="view_product_product_search" model="ir.ui.view">
-        <field name="model">product.product</field>
-        <field name="inherit_id" ref="product.product_search_form_view" />
-        <field name="arch" type="xml">
-            <field name="categ_id" position="after">
-                <field name="margin_classification_id" />
-                <field name="margin_state" />
-                <filter
-                    string="Incorrect Margin"
-                    name="filter_margin_incorrect"
-                    domain="[('margin_state','in', ['too_cheap', 'too_expensive'])]"
-                />
-                <filter
-                    string="Correct Margin"
-                    name="filter_margin_correct"
-                    domain="[('margin_state','=','correct')]"
-                    invisible="1"
-                />
-                <filter
-                    string="Too Cheap"
-                    name="filter_margin_too_cheap"
-                    domain="[('margin_state','=', 'too_cheap')]"
-                    invisible="1"
-                />
-                <filter
-                    string="Too Expensive"
-                    name="filter_margin_too_expensive"
-                    domain="[('margin_state','=', 'too_expensive')]"
-                    invisible="1"
-                />
-            </field>
-        </field>
-    </record>
-
     <record id="view_product_product_form" model="ir.ui.view">
         <field name="model">product.product</field>
         <field name="inherit_id" ref="product.product_normal_form_view" />
