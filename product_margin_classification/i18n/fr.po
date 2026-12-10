@@ -20,6 +20,7 @@ msgstr ""
 #. module: product_margin_classification
 #. odoo-python
 #: code:addons/product_margin_classification/models/product_margin_classification.py:0
+#: code:addons/product_margin_classification/models/product_margin_classification.py:0
 #, python-format
 msgid "-100 is not a valid Markup."
 msgstr "-100 n'est pas un taux de marge valide."
@@ -109,7 +110,7 @@ msgstr "Méthode de calcul"
 #. module: product_margin_classification
 #: model:ir.model.fields.selection,name:product_margin_classification.selection__product_product__margin_state__correct
 #: model:ir.model.fields.selection,name:product_margin_classification.selection__product_template__margin_state__correct
-#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_product_search
+#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_template_search
 msgid "Correct Margin"
 msgstr "Marge correcte"
 
@@ -146,7 +147,7 @@ msgid "ID"
 msgstr "ID"
 
 #. module: product_margin_classification
-#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_product_search
+#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_template_search
 msgid "Incorrect Margin"
 msgstr "Marge Incorrecte"
 
@@ -214,7 +215,7 @@ msgstr "Surcharge du prix"
 #. module: product_margin_classification
 #: model:ir.model,name:product_margin_classification.model_product_template
 msgid "Product"
-msgstr "Article"
+msgstr "Produit"
 
 #. module: product_margin_classification
 #: model:ir.model,name:product_margin_classification.model_product_margin_classification
@@ -224,7 +225,7 @@ msgstr "Catégorie de marge de produit"
 #. module: product_margin_classification
 #: model:ir.model,name:product_margin_classification.model_product_product
 msgid "Product Variant"
-msgstr "Variantes de produit"
+msgstr "Variante de produit"
 
 #. module: product_margin_classification
 #: model:ir.actions.act_window,name:product_margin_classification.action_view_product_product_by_margin_classification
@@ -289,7 +290,7 @@ msgstr "Etat de la marge"
 #. module: product_margin_classification
 #: model:ir.model.fields.selection,name:product_margin_classification.selection__product_product__margin_state__too_cheap
 #: model:ir.model.fields.selection,name:product_margin_classification.selection__product_template__margin_state__too_cheap
-#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_product_search
+#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_template_search
 msgid "Too Cheap"
 msgstr "Pas assez cher"
 
@@ -301,7 +302,7 @@ msgstr "Produit pas assez cher"
 #. module: product_margin_classification
 #: model:ir.model.fields.selection,name:product_margin_classification.selection__product_product__margin_state__too_expensive
 #: model:ir.model.fields.selection,name:product_margin_classification.selection__product_template__margin_state__too_expensive
-#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_product_search
+#: model_terms:ir.ui.view,arch_db:product_margin_classification.view_product_template_search
 msgid "Too Expensive"
 msgstr "Trop cher"
 

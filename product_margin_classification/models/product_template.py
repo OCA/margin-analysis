@@ -34,6 +34,7 @@ class ProductTemplate(models.Model):
         string="Theoretical Price State",
         compute="_compute_theoretical_multi_template",
         selection=MARGIN_STATE_SELECTION,
+        search="_search_margin_state",
     )
 
     def _get_related_fields_variant_template(self):
@@ -92,6 +93,12 @@ class ProductTemplate(models.Model):
         # records for which at least one of the variants satisfies the condition
         # instead of considering that the field is always unset.
         return [("product_variant_ids.margin_classification_id", operator, value)]
+
+    def _search_margin_state(self, operator, value):
+        # for product.template records with multiple variants, will return the
+        # records for which at least one of the variants satisfies the condition
+        # instead of considering that the field is always unset.
+        return [("product_variant_ids.margin_state", operator, value)]
 
     # Custom Section
     def use_theoretical_price(self):
