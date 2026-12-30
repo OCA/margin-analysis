@@ -1,0 +1,1 @@
+This module allows user to update purchase price in SO line through action named "Update SO Line Purchase Price" from form and list view.

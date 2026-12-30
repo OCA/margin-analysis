@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_update_SO_line_purchase_price" model="ir.actions.server">
+        <field name="name">Update SO Line Purchase Price</field>
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="binding_model_id" ref="sale.model_sale_order" />
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field
+            name="code"
+        >action = records.action_update_SO_line_purchase_price()</field>
+    </record>
+</odoo>
