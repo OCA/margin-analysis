@@ -102,6 +102,31 @@ class TestSaleMarginDelivered(BaseCommon):
         self.assertEqual(order_line.margin_delivered_percent, 0.5)
         self.assertEqual(order_line.purchase_price_delivery, order_line.purchase_price)
 
+    def test_sale_margin_delivered_foreign_currency(self):
+        """The delivered cost is converted to the currency of the order"""
+        currency = self.env["res.currency"].create(
+            {
+                "name": "TMD",
+                "symbol": "T",
+                "rate_ids": [(0, 0, {"name": "2020-01-01", "rate": 2.0})],
+            }
+        )
+        self.partner.property_product_pricelist = self.pricelist.copy(
+            {"currency_id": currency.id}
+        )
+        sale_order = self._new_sale_order()
+        sale_order.action_confirm()
+        picking = sale_order.picking_ids
+        picking.action_assign()
+        picking.move_ids.quantity = 3.0
+        picking.with_context(skip_backorder=True).button_validate()
+        order_line = sale_order.order_line[:1]
+        self.assertEqual(order_line.currency_id, currency)
+        self.assertEqual(order_line.purchase_price, 20.0)
+        self.assertEqual(order_line.purchase_price_delivery, 20.0)
+        self.assertEqual(order_line.margin_delivered, 60.0)
+        self.assertEqual(order_line.margin_delivered_percent, 0.5)
+
     def test_sale_margin_zero(self):
         """Zero quantities Order"""
         sale_order = self._new_sale_order()
