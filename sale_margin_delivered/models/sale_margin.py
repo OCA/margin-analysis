@@ -91,7 +91,10 @@ class SaleOrderLine(models.Model):
                 line.purchase_price_delivery = price
             else:
                 valuation_layers = line._get_delivered_margin_valuation_layers()
-                value_delivered = sum(valuation_layers.mapped("value"))
+                # valuation layers are in the company currency
+                value_delivered = line._convert_to_sol_currency(
+                    sum(valuation_layers.mapped("value")), line.company_id.currency_id
+                )
                 qty_delivered = (
                     sum(valuation_layers.mapped("quantity")) or -line.qty_delivered
                 )
